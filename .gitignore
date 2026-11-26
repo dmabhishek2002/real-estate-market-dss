@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+*.bak
+*.before_*
+*.zip
+*_backup_*/
+private_backups/
+database/.session_key
+database/*.db
+database/*.db-*
+!database/realestate_backup.db
+.venv/

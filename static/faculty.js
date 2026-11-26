@@ -1,0 +1,13 @@
+// Theme and offline photo selection. No remote requests during browsing.
+const availableReferencePhotos = new Set();
+async function refreshReferenceCache(){try{const [paths,catalog]=await Promise.all([api('/api/v2/reference-cache'),api('/api/v2/reference-catalog')]);availableReferencePhotos.clear();paths.forEach(x=>availableReferencePhotos.add(x));for(const k of Object.keys(catalog))galleryRefs[k]=catalog[k]}catch(_){}}
+// Unique category reference assignment. A limited photo pool is never portrayed as unique listing photos.
+const assignedPhotos = new Map();
+function uniqueCached(category){const seen=new Set();return (galleryRefs[category]||[]).filter(r=>{const key=r.fingerprint||r.source||r.local;if(!availableReferencePhotos.has(r.local)||seen.has(key))return false;seen.add(key);return true})}
+function stablePhotoSlot(p,pool){if(!pool.length)return null;const id=Math.abs(Number(p.id)||0);const loc=isScenario(p)?Math.floor(id/1000):id;const variant=isScenario(p)?id%50:id;return pool[(variant+loc%pool.length)%pool.length]}
+function assignReferences(properties){assignedPhotos.clear();const used=new Map();for(const p of properties){if(!isExample(p))continue;const pool=uniqueCached(p.property_type);if(!pool.length){assignedPhotos.set(p.id,null);continue}let taken=used.get(p.property_type);if(!taken){taken=new Set();used.set(p.property_type,taken)}if(taken.size>=pool.length)taken.clear();const preferred=stablePhotoSlot(p,pool);const i=pool.indexOf(preferred);const r=[...pool.slice(i),...pool.slice(0,i)].find(x=>!taken.has(x.local))||preferred;taken.add(r.local);assignedPhotos.set(p.id,r)}}
+function assignedReference(p){return isExample(p)?(assignedPhotos.has(p.id)?assignedPhotos.get(p.id):stablePhotoSlot(p,uniqueCached(p.property_type))):null}
+function referencePool(p, includeMissing=false){const group=galleryRefs[p.property_type]||[];const primary=assignedReference(p);const seen=new Set();return [primary,...uniqueCached(p.property_type),...(includeMissing?group:[])].filter(r=>{if(!r)return false;const key=r.fingerprint||r.source||r.local;if(seen.has(key))return false;seen.add(key);return true})}
+
+function applyTheme(theme){if(!['navy','emerald','indigo','dark'].includes(theme))theme='navy';document.documentElement.dataset.theme=theme;try{localStorage.setItem('re-theme',theme)}catch(_){};if(document.getElementById('themeChoice'))document.getElementById('themeChoice').value=theme}
+function initTheme(){let theme='navy';try{theme=localStorage.getItem('re-theme')||'navy'}catch(_){};const el=document.getElementById('themeChoice');if(el){el.addEventListener('change',()=>applyTheme(el.value))}applyTheme(theme)}

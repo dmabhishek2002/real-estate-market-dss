@@ -1,0 +1,19 @@
+{
+  "finished_utc": "2026-11-25T14:35:26.320381+00:00",
+  "target_per_category": 500,
+  "cached_distinct": {
+    "Agricultural Land": 11,
+    "Plot": 0,
+    "House": 6,
+    "Apartment": 4,
+    "Villa": 2,
+    "Commercial": 2
+  },
+  "new_files": 0,
+  "total": 25,
+  "complete": false,
+  "blocked_hosts": [
+    "upload.wikimedia.org"
+  ],
+  "searches": 30
+}

@@ -1,0 +1,558 @@
+{
+  "Agricultural Land": [
+    {
+      "name": "Bengaluru farmland",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/a-view-of-a-farm-with-green-fields-and-palm-trees-27203467/",
+      "url": "https://images.pexels.com/photos/27203467/pexels-photo-27203467.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/27203467/pexels-photo-27203467.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-27203467.jpg"
+    },
+    {
+      "name": "Indian agricultural landscape",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/scenic-indian-agricultural-landscape-view-36832365/",
+      "url": "https://images.pexels.com/photos/36832365/pexels-photo-36832365.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/36832365/pexels-photo-36832365.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-36832365.jpg"
+    },
+    {
+      "name": "Nashik farmland",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/countryside-in-summer-18393874/",
+      "url": "https://images.pexels.com/photos/18393874/pexels-photo-18393874.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/18393874/pexels-photo-18393874.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-18393874.jpg"
+    },
+    {
+      "name": "Ludhiana farmland",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/aerial-view-of-lush-green-agricultural-fields-29277518/",
+      "url": "https://images.pexels.com/photos/29277518/pexels-photo-29277518.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/29277518/pexels-photo-29277518.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-29277518.jpg"
+    },
+    {
+      "name": "Indian paddy fields",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/lush-green-rice-fields-under-palm-leaves-in-india-29988892/",
+      "url": "https://images.pexels.com/photos/29988892/pexels-photo-29988892.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/29988892/pexels-photo-29988892.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-29988892.jpg"
+    },
+    {
+      "name": "Mysuru paddy fields",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/people-farming-on-the-field-15057705/",
+      "url": "https://images.pexels.com/photos/15057705/pexels-photo-15057705.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/15057705/pexels-photo-15057705.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-15057705.jpg"
+    },
+    {
+      "name": "Kanakapura pasture",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/sheep-grazing-in-kanakapura-field-35669225/",
+      "url": "https://images.pexels.com/photos/35669225/pexels-photo-35669225.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/35669225/pexels-photo-35669225.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-35669225.jpg"
+    },
+    {
+      "name": "Kerala farmland",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/farm-house-on-paddy-field-13771135/",
+      "url": "https://images.pexels.com/photos/13771135/pexels-photo-13771135.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/13771135/pexels-photo-13771135.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-13771135.jpg"
+    },
+    {
+      "name": "Agri Blacksoil — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-agri_blacksoil-9758d7a3b2.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "9758d7a3b234186774a8ff692db0c786e9f52ed14cf2308598dd7608ad0cdbf7",
+      "generated": true
+    },
+    {
+      "name": "Agri Paddy — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-agri_paddy-8bf015cd35.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "8bf015cd35e3b5999f37b1e5698caf4cd31e8da877fa687a112fae983e9c8e74",
+      "generated": true
+    },
+    {
+      "name": "Agri Sugarcane — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-agri_sugarcane-4acbbd4d83.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "4acbbd4d838883fcd33c7ab1bf2cd23062c1353f3adf9ce890f7ba99a152e6b9",
+      "generated": true
+    },
+    {
+      "name": "Agricultural Land — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-extra-f94955795aed65ca.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "f94955795aed65ca922d56c2ca4b0cb02cc4f60ce31b11aa3052d257a19efe9c",
+      "generated": true
+    }
+  ],
+  "House": [
+    {
+      "name": "Kochi traditional house",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/traditional-kerala-house-with-red-tiled-roof-33075377/",
+      "url": "https://images.pexels.com/photos/33075377/pexels-photo-33075377.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/33075377/pexels-photo-33075377.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-33075377.jpg"
+    },
+    {
+      "name": "Alappuzha traditional house",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/traditional-kerala-house-in-lush-surroundings-39917503/",
+      "url": "https://images.pexels.com/photos/39917503/pexels-photo-39917503.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/39917503/pexels-photo-39917503.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-39917503.jpg"
+    },
+    {
+      "name": "Ernakulam house",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/traditional-architecture-in-ernakulam-india-32520265/",
+      "url": "https://images.pexels.com/photos/32520265/pexels-photo-32520265.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/32520265/pexels-photo-32520265.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-32520265.jpg"
+    },
+    {
+      "name": "Kerala waterfront house",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/traditional-waterfront-house-in-kerala-india-35977911/",
+      "url": "https://images.pexels.com/photos/35977911/pexels-photo-35977911.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/35977911/pexels-photo-35977911.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-35977911.jpg"
+    },
+    {
+      "name": "Thiruvananthapuram house",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/traditional-house-in-lush-kerala-landscape-34962102/",
+      "url": "https://images.pexels.com/photos/34962102/pexels-photo-34962102.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/34962102/pexels-photo-34962102.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-34962102.jpg"
+    },
+    {
+      "name": "Kakkanad village house",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/tropical-village-house-amidst-palm-trees-in-kerala-34235559/",
+      "url": "https://images.pexels.com/photos/34235559/pexels-photo-34235559.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/34235559/pexels-photo-34235559.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-34235559.jpg"
+    },
+    {
+      "name": "House Bengaluru — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-house_bengaluru-25a6f938e1.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "25a6f938e1505e16da5ad0586e1339e8bccf56d3bf0eb2d78e46f2becfd83b31",
+      "generated": true
+    },
+    {
+      "name": "House Duplex — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-house_duplex-e755f50ee5.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "e755f50ee5232a09e82114e1de105c63a2b29ce57bd71d5448a2e49b0baac4fc",
+      "generated": true
+    },
+    {
+      "name": "House Hubballi — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-house_hubballi-60a1e40d4b.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "60a1e40d4b6ab9506d1b577235f3ec2ee2acae393d4035d4a371b0cfb1dc2003",
+      "generated": true
+    },
+    {
+      "name": "House Village — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-house_village-0ad50c28a2.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "0ad50c28a2bb8245b344171a256c7fca03c967fb5801fc09dc3237cc0ba85cef",
+      "generated": true
+    },
+    {
+      "name": "House — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-extra-e3c4cb6df6ec743b.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "e3c4cb6df6ec743b0984d58012d21c8473fb48ef7142aa4fed27b4d3572a0568",
+      "generated": true
+    }
+  ],
+  "Apartment": [
+    {
+      "name": "Bengaluru residential building",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/residential-building-in-bengaluru-india-35114454/",
+      "url": "https://images.pexels.com/photos/35114454/pexels-photo-35114454.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/35114454/pexels-photo-35114454.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-35114454.jpg"
+    },
+    {
+      "name": "Bengaluru apartments",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/urban-high-rise-residential-apartments-in-bengaluru-36392046/",
+      "url": "https://images.pexels.com/photos/36392046/pexels-photo-36392046.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/36392046/pexels-photo-36392046.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-36392046.jpg"
+    },
+    {
+      "name": "Bengaluru apartment exterior",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/white-and-brown-concrete-building-9285535/",
+      "url": "https://images.pexels.com/photos/9285535/pexels-photo-9285535.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/9285535/pexels-photo-9285535.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-9285535.jpg"
+    },
+    {
+      "name": "Hyderabad apartments",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/an-apartment-building-with-balconies-7672058/",
+      "url": "https://images.pexels.com/photos/7672058/pexels-photo-7672058.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/7672058/pexels-photo-7672058.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-7672058.jpg"
+    },
+    {
+      "name": "Apt Affordable — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-apt_affordable-1f84e5cc53.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "1f84e5cc53b02778214805e272ed964bb01415a332e819cb5c156a51a404480c",
+      "generated": true
+    },
+    {
+      "name": "Apt Gated — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-apt_gated-8d59abb48e.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "8d59abb48ed2ae6c53f641b9912cc06fe5c80743dd9d8e93db805ee9bcbfcb6c",
+      "generated": true
+    },
+    {
+      "name": "Apt Highrise — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-apt_highrise-4daeb266bb.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "4daeb266bb1cc0fa4877e0e9e6ad1f39b4b4a3a855c36716201a386a23187c6b",
+      "generated": true
+    },
+    {
+      "name": "Apt Premium — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-apt_premium-f33cb46476.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "f33cb46476a15fca5bc976b26a1d34adcc3be1996b0eb5b0caf51f96f059b8d2",
+      "generated": true
+    },
+    {
+      "name": "Apartment — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-extra-922a765f1a99e40a.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "922a765f1a99e40ac529110e14efc848175c6dbdc4da67caaa98314616705181",
+      "generated": true
+    }
+  ],
+  "Villa": [
+    {
+      "name": "Arpora villa",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/luxurious-villa-with-pool-in-arpora-goa-35808145/",
+      "url": "https://images.pexels.com/photos/35808145/pexels-photo-35808145.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/35808145/pexels-photo-35808145.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-35808145.jpg"
+    },
+    {
+      "name": "Kottayam large detached home",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/large-country-style-house-with-balcony-under-blue-sky-20445164/",
+      "url": "https://images.pexels.com/photos/20445164/pexels-photo-20445164.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/20445164/pexels-photo-20445164.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-20445164.jpg"
+    },
+    {
+      "name": "Villa Modern — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-villa_modern-3534981146.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "353498114607c4c26b6d12ef8e5ec3df1585934477e473c04f653adc1734c8c4",
+      "generated": true
+    },
+    {
+      "name": "Villa Row — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-villa_row-48a017f66a.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "48a017f66a1929ed7c400ff093c30f8d275b50127b67d035114d02f84f9a1edf",
+      "generated": true
+    },
+    {
+      "name": "Villa Traditional — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-villa_traditional-193f46774c.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "193f46774c607da1988ac4be78b4021010999ecab31fcd62b9af25b93b8b52aa",
+      "generated": true
+    },
+    {
+      "name": "Villa Luxury — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-villa_luxury-28b7819f5d.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "28b7819f5d247d450dd620ae68faebca2f135b5bbb5d2767b4c0325a818ecf8b",
+      "generated": true
+    },
+    {
+      "name": "Villa — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-extra-bd9bd6770f8047c6.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "bd9bd6770f8047c6fb6022a034fa6db6bebf1032717e1de961bf01135c12b149",
+      "generated": true
+    }
+  ],
+  "Commercial": [
+    {
+      "name": "Bengaluru office building",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/office-building-among-palm-trees-14205926/",
+      "url": "https://images.pexels.com/photos/14205926/pexels-photo-14205926.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/14205926/pexels-photo-14205926.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-14205926.jpg"
+    },
+    {
+      "name": "Bengaluru commercial tower",
+      "author": "Pexels contributor (see photo page)",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/photo/modern-skyscraper-against-dramatic-sky-in-bengaluru-40824576/",
+      "url": "https://images.pexels.com/photos/40824576/pexels-photo-40824576.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "original": "https://images.pexels.com/photos/40824576/pexels-photo-40824576.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "local": "/static/reference_photos/pexels-40824576.jpg"
+    },
+    {
+      "name": "Com Complex — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-com_complex-0ddb3e1c50.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "0ddb3e1c50e9f1e7a67831dfe31038de34c006c4a7809f0b9d5102d8cc8ec312",
+      "generated": true
+    },
+    {
+      "name": "Com Office — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-com_office-ee05134da5.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "ee05134da5a991e60c52f4a1d18ea8d69329045b5bae6ff0c8648f456a21a1bc",
+      "generated": true
+    },
+    {
+      "name": "Com Showroom — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-com_showroom-1413163e9e.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "1413163e9efd9ce2838843ca398715292c566c0e6bb5d40137409d03316b1fac",
+      "generated": true
+    },
+    {
+      "name": "Commercial — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-extra-98316ca638b1d4f8.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "98316ca638b1d4f8cf90773636cb7ff712cbffc07b95ee8f93fe72238491e19c",
+      "generated": true
+    }
+  ],
+  "Plot": [
+    {
+      "name": "Plot 30X40 — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-plot_30x40-ff66e17268.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "ff66e17268315574392c9d04a28149c9412871a5ab3c7b9b1db35645e0d63388",
+      "generated": true
+    },
+    {
+      "name": "Plot Corner — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-plot_corner-06fa268dd0.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "06fa268dd0a0894cce49054543adb2cf562eb6330a14fa4230e6e41a18a8bd55",
+      "generated": true
+    },
+    {
+      "name": "Plot Layout — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-plot_layout-bc952e6429.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "bc952e64294a996dc5464c79dc92bfaaccc849ba2a15d003bb50cc6abff6ff5f",
+      "generated": true
+    },
+    {
+      "name": "Plot — AI-generated visual",
+      "author": "AI-generated visual",
+      "license": "Synthetic category reference",
+      "source": "/static/generated_reference_info.html",
+      "licenseUrl": "/static/generated_reference_info.html",
+      "local": "/static/reference_photos/ai-ref-extra-4cadcfc780fb5cc0.jpg",
+      "url": "",
+      "original": "",
+      "fingerprint": "4cadcfc780fb5cc07d5ff666815855f565dd859b1f537e41c782a528bd3a64c3",
+      "generated": true
+    }
+  ]
+}

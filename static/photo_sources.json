@@ -1,0 +1,62 @@
+{
+  "Agricultural Land": {
+    "name": "Paddy field in Karnataka.jpg",
+    "author": "Mimansha Dublish",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Paddy_field_in_Karnataka.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Paddy_field_in_Karnataka.jpg/960px-Paddy_field_in_Karnataka.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Paddy_field_in_Karnataka.jpg",
+    "local": "/static/reference_photos/farmland.jpg"
+  },
+  "Plot": {
+    "name": "Terracon-Residency in Bangalore .png",
+    "author": "Terraconprojects",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Terracon-Residency_in_Bangalore_.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Terracon-Residency_in_Bangalore_.png/960px-Terracon-Residency_in_Bangalore_.png",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/14/Terracon-Residency_in_Bangalore_.png",
+    "local": "/static/reference_photos/plot.png"
+  },
+  "House": {
+    "name": "\"Bangalore Gothic\" Bungalow.jpg",
+    "author": "Charles Haynes",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Bangalore_Gothic%22_Bungalow.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/%22Bangalore_Gothic%22_Bungalow.jpg/960px-%22Bangalore_Gothic%22_Bungalow.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0c/%22Bangalore_Gothic%22_Bungalow.jpg",
+    "local": "/static/reference_photos/house.jpg"
+  },
+  "Apartment": {
+    "name": "NCC apartments at Mahadevapura Bangalore.JPG",
+    "author": "Veera.sj",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:NCC_apartments_at_Mahadevapura_Bangalore.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/NCC_apartments_at_Mahadevapura_Bangalore.JPG/960px-NCC_apartments_at_Mahadevapura_Bangalore.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0a/NCC_apartments_at_Mahadevapura_Bangalore.JPG",
+    "local": "/static/reference_photos/apartment.jpg"
+  },
+  "Villa": {
+    "name": "\"Bangalore Gothic\" Bungalow.jpg",
+    "author": "Charles Haynes",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Bangalore_Gothic%22_Bungalow.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/%22Bangalore_Gothic%22_Bungalow.jpg/960px-%22Bangalore_Gothic%22_Bungalow.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0c/%22Bangalore_Gothic%22_Bungalow.jpg",
+    "local": "/static/reference_photos/villa.jpg"
+  },
+  "Commercial": {
+    "name": "Mercedes Office main building Bangalore.jpg",
+    "author": "Chinmayee Mishra",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes_Office_main_building_Bangalore.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Mercedes_Office_main_building_Bangalore.jpg/960px-Mercedes_Office_main_building_Bangalore.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/72/Mercedes_Office_main_building_Bangalore.jpg",
+    "local": "/static/reference_photos/commercial.jpg"
+  }
+}
