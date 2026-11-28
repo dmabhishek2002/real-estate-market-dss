@@ -54,11 +54,11 @@ def install_shortlist_workspace(app, db):
                         c.execute('INSERT OR IGNORE INTO saved(user_id,property_id) VALUES(?,?)',(u,pid))
                     else:c.execute('DELETE FROM saved WHERE user_id=? AND property_id=?',(u,pid))
                     return jsonify(saved=action=='save')
-                if action=='plan':
+                if action in ('plan','send_estimate'):
                     if pid<0:
                         r=c.execute('SELECT snapshot FROM model_shortlist WHERE user_id=? AND property_id=?',(u,pid)).fetchone();p=json.loads(r[0]) if r else None
                     else:p=recorded(c,pid)
-                    if not p or p.get('source') not in ('Search scenario','Example inventory'):return err('Private plans require a saved modelled property')
+                    if not p or p.get('source') not in ('Search scenario','Example inventory'):return err('Select a saved estimate first')
                     kind=d.get('kind');msg=str(d.get('message') or '').strip();date=str(d.get('date') or '')
                     if kind not in ('Enquiry','Site visit') or not msg or len(msg)>1000:return err('Enter a request type and a message (1–1000 characters)')
                     if kind=='Site visit' and not date:return err('Choose a preferred date')
@@ -66,6 +66,17 @@ def install_shortlist_workspace(app, db):
                         selected=datetime.date.fromisoformat(date)
                         today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5,minutes=30))).date()
                         if selected<today:return err('Choose today or a future site-visit date (IST).')
+                    if action=='send_estimate':
+                        # A request for assistance, not a listing or a confirmed site visit.
+                        # Use a separate snapshot: never publish a modelled property as inventory.
+                        note=('Preferred date: '+selected.isoformat()+' · ' if date else '')+msg
+                        if len(note)>1000:return err('Request message is too long')
+                        price=float(p['price']);area=float(p['area_sqft'])
+                        if not all(math.isfinite(n) and n>0 for n in (price,area)):return err('Invalid estimate')
+                        locality=', '.join(str(p.get(k) or '') for k in ('village','taluk','district') if p.get(k))
+                        eid=c.execute('INSERT INTO enquiries(user_id,property_id,kind,message) VALUES(?,0,?,?)',(u,kind,note)).lastrowid
+                        c.execute('INSERT INTO request_estimates(enquiry_id,title,property_type,price,area_sqft,locality,source) VALUES(?,?,?,?,?,?,?)',(eid,str(p['title'])[:180],str(p['property_type'])[:80],price,area,locality[:600],p['source']))
+                        return jsonify(ok=True,request_id=eid)
                     c.execute('INSERT INTO shortlist_plans(user_id,property_id,title,kind,message,visit_date) VALUES(?,?,?,?,?,?)',(u,pid,p['title'],kind,msg,date or None))
                     return jsonify(ok=True)
                 return err('Unknown action')
