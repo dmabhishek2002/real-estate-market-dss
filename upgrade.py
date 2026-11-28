@@ -116,10 +116,25 @@ def install(app,db):
         if not uid():return error('Sign in as a customer first',401)
         d=request.get_json(silent=True) or {};message=str(d.get('message','')).strip();kind=d.get('kind')
         if not message or len(message)>1000 or kind not in ['Enquiry','Site visit']:return error('Invalid request')
+        if kind=='Site visit':
+            # Accept the structured date and the previous client's date-prefixed message.
+            prefix=re.match(r'^Preferred date: (\d{4}-\d{2}-\d{2}) · ',message)
+            raw=d.get('visit_date') or (prefix.group(1) if prefix else '')
+            try:
+                if not isinstance(raw,str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',raw):raise ValueError()
+                visit=datetime.date.fromisoformat(raw)
+                today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5,minutes=30))).date()
+                if visit<today:return error('Choose today or a future site-visit date (IST).')
+            except ValueError:return error('Choose a valid preferred site-visit date.')
+            if prefix:message=message[prefix.end():].strip()
+            if not message:return error('Enter a request message.')
+            message='Preferred date: '+visit.isoformat()+' · '+message
+            if len(message)>1000:return error('Request message is too long.')
         with db() as c:
             if not c.execute("SELECT 1 FROM properties WHERE id=? AND source!='Example inventory'",(d.get('id'),)).fetchone():return error('Requests require a real submitted listing')
-            c.execute('INSERT INTO enquiries(user_id,property_id,kind,message) VALUES(?,?,?,?)',(uid(),d['id'],kind,message))
-        return jsonify(ok=True)
+            cur=c.execute('INSERT INTO enquiries(user_id,property_id,kind,message) VALUES(?,?,?,?)',(uid(),d['id'],kind,message))
+            eid=cur.lastrowid
+        return jsonify(ok=True,request_id=eid)
     @app.patch('/api/v2/enquiries/<int:eid>')
     def status(eid):
         from request_tracking import update_request
