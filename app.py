@@ -277,6 +277,16 @@ def ensure_admin_table():
                 ("admin", generate_password_hash(os.environ.get("REALESTATE_ADMIN_PASSWORD") or secrets.token_urlsafe(24)))
             )
 
+        # An explicitly configured production password overrides the seeded admin hash.
+        # The password is supplied by the hosting environment, never stored in source.
+        reset_password = os.environ.get("REALESTATE_ADMIN_PASSWORD_RESET") if os.environ.get("REALESTATE_PRODUCTION") == "1" else None
+        if reset_password:
+            if len(reset_password) < 12:
+                raise RuntimeError("Admin reset password must contain at least 12 characters.")
+            current = connection.execute("SELECT password_hash FROM admins WHERE username = ?", ("admin",)).fetchone()
+            if not check_password_hash(current["password_hash"], reset_password):
+                connection.execute("UPDATE admins SET password_hash = ? WHERE username = ?", (generate_password_hash(reset_password), "admin"))
+
         connection.commit()
     finally:
         connection.close()
