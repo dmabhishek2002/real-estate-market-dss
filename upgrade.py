@@ -112,7 +112,8 @@ def install(app,db):
     def enquiries():
         if request.method=='GET':
             if not (uid() or isadmin()):return error('Sign in first',401)
-            with db() as c:return jsonify([dict(r) for r in c.execute(('SELECT e.*,p.title,u.name AS customer_name,u.email AS customer_email FROM enquiries e JOIN properties p ON p.id=e.property_id LEFT JOIN users u ON u.id=e.user_id' if isadmin() else 'SELECT e.*,p.title FROM enquiries e JOIN properties p ON p.id=e.property_id WHERE e.user_id=?')+' ORDER BY e.id DESC',[] if isadmin() else [uid()])])
+            from request_tracking import read_requests
+            with db() as c:return jsonify(read_requests(c,isadmin(),uid()))
         if not uid():return error('Sign in as a customer first',401)
         d=request.get_json(silent=True) or {};message=str(d.get('message','')).strip();kind=d.get('kind')
         if not message or len(message)>1000 or kind not in ['Enquiry','Site visit']:return error('Invalid request')
