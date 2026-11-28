@@ -8,6 +8,13 @@ TERMINAL={'Completed','Rejected','Closed'}
 
 def migrate(c):
     c.executescript('''
+    CREATE TABLE IF NOT EXISTS request_estimates (
+        enquiry_id INTEGER PRIMARY KEY, title TEXT NOT NULL, property_type TEXT NOT NULL,
+        price REAL NOT NULL, area_sqft REAL NOT NULL, locality TEXT NOT NULL,
+        source TEXT NOT NULL);
+    CREATE TRIGGER IF NOT EXISTS tracking_estimate_delete AFTER DELETE ON enquiries BEGIN
+        DELETE FROM request_estimates WHERE enquiry_id=OLD.id;
+    END;
     CREATE TABLE IF NOT EXISTS request_appointments (
         enquiry_id INTEGER PRIMARY KEY, visit_date TEXT, visit_time TEXT, meeting TEXT, updated_at TEXT);
     CREATE TABLE IF NOT EXISTS request_events (
@@ -80,7 +87,7 @@ def read_requests(c,admin=False,uid=None):
     if not admin and uid is None:raise PermissionError('Sign in first')
     cols=',u.name customer_name,u.email customer_email,u.phone customer_phone' if admin else ''
     join=' LEFT JOIN users u ON u.id=e.user_id' if admin else ''
-    q='SELECT e.*,p.title,p.property_type,p.price,p.area_sqft,(SELECT MIN(m.id) FROM attachments m WHERE m.property_id=e.property_id AND m.mime IN (\'image/jpeg\',\'image/png\')) photo_id,a.visit_date,a.visit_time,a.meeting'+cols+' FROM enquiries e JOIN properties p ON p.id=e.property_id LEFT JOIN request_appointments a ON a.enquiry_id=e.id'+join
+    q='SELECT e.*,COALESCE(x.title,p.title) title,COALESCE(x.property_type,p.property_type) property_type,COALESCE(x.price,p.price) price,COALESCE(x.area_sqft,p.area_sqft) area_sqft,x.locality estimate_locality,x.source estimate_source,(SELECT MIN(m.id) FROM attachments m WHERE m.property_id=e.property_id AND m.mime IN (\'image/jpeg\',\'image/png\')) photo_id,a.visit_date,a.visit_time,a.meeting'+cols+' FROM enquiries e LEFT JOIN properties p ON p.id=e.property_id LEFT JOIN request_estimates x ON x.enquiry_id=e.id LEFT JOIN request_appointments a ON a.enquiry_id=e.id'+join
     rows=[dict(r) for r in c.execute(q+('' if admin else ' WHERE e.user_id=?')+' ORDER BY e.id DESC',() if admin else (uid,))]
     for r in rows:
         r['events']=[dict(e) for e in c.execute('SELECT action,status,note,visit_date,visit_time,meeting,happened_at FROM request_events WHERE enquiry_id=? ORDER BY id',(r['id'],))]
@@ -114,46 +121,47 @@ def update_request(db,eid):
     except RuntimeError as e:return jsonify(error=str(e)),409
 
 # request-tracking-v3
-
-
-# automatic-map-sharing-v1
-from urllib.parse import urlencode
-
-def tracking_map_location(c, property_id):
-    row=c.execute("SELECT d.name AS district,t.name AS taluk,v.name AS village FROM properties p LEFT JOIN districts d ON d.id=p.district_id LEFT JOIN taluks t ON t.id=p.taluk_id LEFT JOIN villages v ON v.id=p.village_id WHERE p.id=?",(property_id,)).fetchone()
-    if not row or not any(row):return None
-    parts=list(dict.fromkeys(str(x).strip() for x in (row['village'],row['taluk'],row['district'],'Karnataka','India') if x and str(x).strip()))
-    label=', '.join(parts)
-    return dict(label=label,url='https://www.google.com/maps/search/?'+urlencode({'api':1,'query':label}),embed='https://maps.google.com/maps?'+urlencode({'q':label,'output':'embed'}),precision='Registered locality — exact property pin not verified')
-
-_tracking_map_read_original=read_requests
-def read_requests(c,admin=False,uid=None):
-    rows=_tracking_map_read_original(c,admin,uid)
-    for r in rows:
-        event=c.execute("SELECT note,happened_at FROM request_events WHERE enquiry_id=? AND action='Map shared' ORDER BY id DESC LIMIT 1",(r['id'],)).fetchone()
-        if event:
-            label=event['note']
-            r['shared_map']=dict(label=label,url='https://www.google.com/maps/search/?'+urlencode({'api':1,'query':label}),embed='https://maps.google.com/maps?'+urlencode({'q':label,'output':'embed'}),precision='Registered locality — exact property pin not verified',shared_at=event['happened_at'])
-        if admin and r['status'] in ('Accepted','Scheduled','Rescheduled'):
-            r['available_map']=tracking_map_location(c,r['property_id'])
-    return rows
-
-_tracking_map_install_original=install_tracking
-def install_tracking(app,db):
-    _tracking_map_install_original(app,db)
-    from flask import session,jsonify
-    @app.post('/api/v2/request-tracking/<int:eid>/share-map')
-    def share_request_map(eid):
-        if not session.get('admin_logged_in'):return jsonify(error='Admin only'),403
-        with closing(db()) as c:
-            with c:
-                c.execute('BEGIN IMMEDIATE')
-                r=c.execute('SELECT property_id,status FROM enquiries WHERE id=?',(eid,)).fetchone()
-                if not r:return jsonify(error='Request not found'),404
-                if r['status'] not in ('Accepted','Scheduled','Rescheduled'):return jsonify(error='Accept the request before sharing its map.'),409
-                loc=tracking_map_location(c,r['property_id'])
-                if not loc:return jsonify(error='No registered locality for this property.'),400
-                previous=c.execute("SELECT note FROM request_events WHERE enquiry_id=? AND action='Map shared' ORDER BY id DESC LIMIT 1",(eid,)).fetchone()
-                if previous and previous['note']==loc['label']:return jsonify(ok=True,already_shared=True)
-                c.execute('INSERT INTO request_events(enquiry_id,action,status,note,happened_at) VALUES(?,?,?,?,?)',(eid,'Map shared',r['status'],loc['label'],dt.datetime.now(IST).isoformat(timespec='seconds')))
-        return jsonify(ok=True)
+
+
+# automatic-map-sharing-v1
+from urllib.parse import urlencode
+
+def tracking_map_location(c, property_id):
+    row=c.execute("SELECT d.name AS district,t.name AS taluk,v.name AS village FROM properties p LEFT JOIN districts d ON d.id=p.district_id LEFT JOIN taluks t ON t.id=p.taluk_id LEFT JOIN villages v ON v.id=p.village_id WHERE p.id=?",(property_id,)).fetchone()
+    if not row or not any(row):return None
+    parts=list(dict.fromkeys(str(x).strip() for x in (row['village'],row['taluk'],row['district'],'Karnataka','India') if x and str(x).strip()))
+    label=', '.join(parts)
+    return dict(label=label,url='https://www.google.com/maps/search/?'+urlencode({'api':1,'query':label}),embed='https://maps.google.com/maps?'+urlencode({'q':label,'output':'embed'}),precision='Registered locality — exact property pin not verified')
+
+_tracking_map_read_original=read_requests
+def read_requests(c,admin=False,uid=None):
+    rows=_tracking_map_read_original(c,admin,uid)
+    for r in rows:
+        event=c.execute("SELECT note,happened_at FROM request_events WHERE enquiry_id=? AND action='Map shared' ORDER BY id DESC LIMIT 1",(r['id'],)).fetchone()
+        if event:
+            label=event['note']
+            r['shared_map']=dict(label=label,url='https://www.google.com/maps/search/?'+urlencode({'api':1,'query':label}),embed='https://maps.google.com/maps?'+urlencode({'q':label,'output':'embed'}),precision='Registered locality — exact property pin not verified',shared_at=event['happened_at'])
+        if admin and not r.get('estimate_source') and r['status'] in ('Accepted','Scheduled','Rescheduled'):
+            r['available_map']=tracking_map_location(c,r['property_id'])
+    return rows
+
+_tracking_map_install_original=install_tracking
+def install_tracking(app,db):
+    _tracking_map_install_original(app,db)
+    from flask import session,jsonify
+    @app.post('/api/v2/request-tracking/<int:eid>/share-map')
+    def share_request_map(eid):
+        if not session.get('admin_logged_in'):return jsonify(error='Admin only'),403
+        with closing(db()) as c:
+            with c:
+                c.execute('BEGIN IMMEDIATE')
+                r=c.execute('SELECT property_id,status FROM enquiries WHERE id=?',(eid,)).fetchone()
+                if not r:return jsonify(error='Request not found'),404
+                if r['status'] not in ('Accepted','Scheduled','Rescheduled'):return jsonify(error='Accept the request before sharing its map.'),409
+                if c.execute('SELECT 1 FROM request_estimates WHERE enquiry_id=?',(eid,)).fetchone():return jsonify(error='Estimated property has no verified property map.'),409
+                loc=tracking_map_location(c,r['property_id'])
+                if not loc:return jsonify(error='No registered locality for this property.'),400
+                previous=c.execute("SELECT note FROM request_events WHERE enquiry_id=? AND action='Map shared' ORDER BY id DESC LIMIT 1",(eid,)).fetchone()
+                if previous and previous['note']==loc['label']:return jsonify(ok=True,already_shared=True)
+                c.execute('INSERT INTO request_events(enquiry_id,action,status,note,happened_at) VALUES(?,?,?,?,?)',(eid,'Map shared',r['status'],loc['label'],dt.datetime.now(IST).isoformat(timespec='seconds')))
+        return jsonify(ok=True)
