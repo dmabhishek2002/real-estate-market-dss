@@ -62,7 +62,10 @@ def install_shortlist_workspace(app, db):
                     kind=d.get('kind');msg=str(d.get('message') or '').strip();date=str(d.get('date') or '')
                     if kind not in ('Enquiry','Site visit') or not msg or len(msg)>1000:return err('Enter a request type and a message (1–1000 characters)')
                     if kind=='Site visit' and not date:return err('Choose a preferred date')
-                    if date:datetime.date.fromisoformat(date)
+                    if date:
+                        selected=datetime.date.fromisoformat(date)
+                        today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5,minutes=30))).date()
+                        if selected<today:return err('Choose today or a future site-visit date (IST).')
                     c.execute('INSERT INTO shortlist_plans(user_id,property_id,title,kind,message,visit_date) VALUES(?,?,?,?,?,?)',(u,pid,p['title'],kind,msg,date or None))
                     return jsonify(ok=True)
                 return err('Unknown action')
